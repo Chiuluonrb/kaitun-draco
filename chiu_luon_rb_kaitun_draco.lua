@@ -14,17 +14,21 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local LocalPlayer = Players.LocalPlayer
 local function resolveGuiParent()
-    local gui = LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 15)
-    local huiFn = getgenv and getgenv().gethui or gethui or get_hidden_gui
+    local pgui = LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 15)
+    if pgui then
+        return pgui
+    end
+    local huiFn = (getgenv and getgenv().gethui) or gethui or get_hidden_gui
     if type(huiFn) == "function" then
         local ok, hiddenGui = pcall(huiFn)
         if ok and hiddenGui then
             return hiddenGui
         end
     end
-    return gui
+    return nil
 end
 local PlayerGui = resolveGuiParent()
+
 
 -- ----------------------------------------------------------------------------
 -- CẤU HÌNH HỆ THỐNG & LINK GET KEY
